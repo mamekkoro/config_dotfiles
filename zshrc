@@ -161,4 +161,9 @@ elif [[ -x /usr/local/share/source-highlight/src-hilite-lesspipe.sh ]]; then
 fi
 
 
+########################################
+bindkey '^[[A' up-history
+bindkey '^[[B' down-history
 
+bindkey '^[[1;3A' up-line-or-history
+bindkey '^[[1;3B' down-line-or-history
