@@ -1,3 +1,4 @@
+" Configuration for traditional Vim.
 set nocompatible
 syntax enable
 filetype plugin indent on

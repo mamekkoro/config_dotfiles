@@ -17,9 +17,11 @@ bindkey -e
 ########################################
 # history
 
-HISTFILE=~/.zsh_history
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
 HISTSIZE=1000000
 SAVEHIST=1000000
+
+mkdir -p "${HISTFILE:h}"
 
 setopt share_history
 setopt hist_ignore_all_dups
@@ -35,7 +37,8 @@ PROMPT="%F{yellow}[%n@%m:%F{blue}%~%f]%f%# "
 # completion
 
 autoload -Uz compinit
-compinit
+mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
+compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${ZSH_VERSION}"
 
 #zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
