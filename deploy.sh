@@ -30,6 +30,13 @@ while (($#)); do
   shift
 done
 
+readonly CONFIG_DOTFILES_REQUIRED_LOCALE="ja_JP.UTF-8"
+if ! LC_ALL="$CONFIG_DOTFILES_REQUIRED_LOCALE" locale charmap >/dev/null 2>&1; then
+  echo "ERROR: required locale is not available: $CONFIG_DOTFILES_REQUIRED_LOCALE" >&2
+  echo "Install or generate it before deploying these dotfiles." >&2
+  exit 1
+fi
+
 config_dotfiles_deploy_link() {
   local config_dotfiles_source_path="$CONFIG_DOTFILES_REPO_DIR/$1"
   local config_dotfiles_destination_path="$2"

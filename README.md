@@ -50,3 +50,14 @@ replacement was skipped or could not be installed. Bash still requires
 
 After installation, start a new login shell. Existing `~/.zsh_history` and
 other runtime files are intentionally left untouched.
+
+## Platform notes
+
+- `ja_JP.UTF-8` is required. The installer exits before making changes when
+  that locale is unavailable.
+- When `eza` is unavailable, shell aliases use the native color-capable `ls`
+  options for macOS or GNU/Linux.
+- On Ubuntu, Zsh automatically loads the available VTE integration script in
+  Tilix and other VTE terminals. Both `/etc/profile.d/vte.sh` and the usual
+  versioned `/etc/profile.d/vte-2.91.sh` are supported, so a system-wide
+  compatibility symlink is not required.

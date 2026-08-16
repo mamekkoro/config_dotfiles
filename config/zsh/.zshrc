@@ -96,7 +96,7 @@ alias ll='ls -l'
 ########################################
 # Rust / modern CLI tools if available
 
-# eza (ls replacement)
+# eza (ls replacement), with native ls fallbacks for macOS and Linux
 if command -v eza >/dev/null 2>&1; then
   alias ls='eza --icons'
   alias l='eza --icons'
@@ -104,6 +104,31 @@ if command -v eza >/dev/null 2>&1; then
   alias ll='eza -al --icons'
   alias lt='eza -T -L 3 -a -I "node_modules|.git|.cache" --icons'
   alias lta='eza -T -a -I "node_modules|.git|.cache" --color=always --icons | less -r'
+else
+  case "${OSTYPE}" in
+    darwin*)
+      export CLICOLOR=1
+      alias ls='ls -GF'
+      alias l='ls -GF'
+      alias la='ls -aGF'
+      alias ll='ls -lGF'
+      ;;
+    linux*)
+      CONFIG_DOTFILES_COLORRC="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/colorrc"
+      mkdir -p "${CONFIG_DOTFILES_COLORRC:h}"
+      if command -v dircolors >/dev/null 2>&1; then
+        if [[ ! -f "$CONFIG_DOTFILES_COLORRC" ]]; then
+          dircolors -p > "$CONFIG_DOTFILES_COLORRC"
+        fi
+        eval "$(dircolors "$CONFIG_DOTFILES_COLORRC")"
+      fi
+      alias ls='ls --color=auto -F'
+      alias l='ls --color=auto -F'
+      alias la='ls -aF --color=auto'
+      alias ll='ls -lF --color=auto'
+      unset CONFIG_DOTFILES_COLORRC
+      ;;
+  esac
 fi
 
 # bat / batcat (cat replacement)
@@ -150,6 +175,20 @@ case "${OSTYPE}" in
     export LESS='-R'
     if [[ -f /etc/zsh_command_not_found ]]; then
       source /etc/zsh_command_not_found
+    fi
+
+    # Tilix and other VTE terminals need shell integration to track the
+    # current directory. Ubuntu may install only the versioned script, so
+    # source it directly instead of requiring a system-wide symlink.
+    if [[ -n "${TILIX_ID:-}" || -n "${VTE_VERSION:-}" ]]; then
+      if [[ -r /etc/profile.d/vte.sh ]]; then
+        source /etc/profile.d/vte.sh
+      elif [[ -r /etc/profile.d/vte-2.91.sh ]]; then
+        source /etc/profile.d/vte-2.91.sh
+      else
+        print -u2 -- \
+          "VTE integration is unavailable: /etc/profile.d/vte*.sh was not found."
+      fi
     fi
     ;;
 esac

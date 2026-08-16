@@ -1,19 +1,34 @@
 # Interactive Bash configuration.
 
-XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
-mkdir -p "$XDG_CACHE_HOME/bash"
-COLORRC="$XDG_CACHE_HOME/bash/colorrc"
+case "${OSTYPE:-}" in
+  darwin*)
+    export CLICOLOR=1
+    alias ls='ls -GF'
+    alias la='ls -aGF'
+    alias ll='ls -lGF'
+    ;;
+  linux*)
+    XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
+    mkdir -p "$XDG_CACHE_HOME/bash"
+    COLORRC="$XDG_CACHE_HOME/bash/colorrc"
 
-if command -v dircolors >/dev/null 2>&1; then
-  if [ ! -f "$COLORRC" ]; then
-    dircolors -p > "$COLORRC"
-  fi
-  eval "$(dircolors "$COLORRC")"
-fi
+    if command -v dircolors >/dev/null 2>&1; then
+      if [ ! -f "$COLORRC" ]; then
+        dircolors -p > "$COLORRC"
+      fi
+      eval "$(dircolors "$COLORRC")"
+    fi
 
-alias ls='ls --color=auto -F'
-alias la='ls -a'
-alias ll='ls -l'
+    alias ls='ls --color=auto -F'
+    alias la='ls -aF --color=auto'
+    alias ll='ls -lF --color=auto'
+    unset COLORRC
+    ;;
+  *)
+    alias la='ls -a'
+    alias ll='ls -l'
+    ;;
+esac
 
 alias less='less -X'
 
