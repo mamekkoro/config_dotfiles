@@ -8,3 +8,6 @@ export INPUTRC="$XDG_CONFIG_HOME/readline/inputrc"
 if [ -f "$XDG_CONFIG_HOME/bash/bashrc" ]; then
   . "$XDG_CONFIG_HOME/bash/bashrc"
 fi
+export PATH="$HOME/.cargo/bin:$PATH"
+. "$HOME/.cargo/env"
+export PATH="$HOME/.cargo/bin:$PATH"

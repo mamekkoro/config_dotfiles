@@ -1,0 +1,7 @@
+font-family = "PlemolJP Console NF"
+font-size = 13
+# 背景の透明度（0.85 = 85%不透明・15%透過）
+background-opacity = 0.85
+
+# 背景のぼかし効果（すりガラス風にする場合・数値が大きいほど強くぼける）
+background-blur-radius = 20
