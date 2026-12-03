@@ -5,9 +5,11 @@ export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 export INPUTRC="$XDG_CONFIG_HOME/readline/inputrc"
 
+# Login Bash also reaches this file through .bash_profile.
+if [ -f "$HOME/.cargo/env" ] && [ -r "$HOME/.cargo/env" ]; then
+  . "$HOME/.cargo/env"
+fi
+
 if [ -f "$XDG_CONFIG_HOME/bash/bashrc" ]; then
   . "$XDG_CONFIG_HOME/bash/bashrc"
 fi
-export PATH="$HOME/.cargo/bin:$PATH"
-. "$HOME/.cargo/env"
-export PATH="$HOME/.cargo/bin:$PATH"

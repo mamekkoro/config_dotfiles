@@ -7,6 +7,26 @@ readonly CONFIG_DOTFILES_TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 CONFIG_DOTFILES_ASSUME_YES=false
 CONFIG_DOTFILES_DRY_RUN=false
 
+# Paths are relative to home/ or config/ in this repository.
+# Add new XDG configuration files to CONFIG_DOTFILES_CONFIG_FILES.
+readonly -a CONFIG_DOTFILES_HOME_FILES=(
+  .zshenv
+  .bash_profile
+  .bashrc
+  .vimrc
+)
+readonly -a CONFIG_DOTFILES_CONFIG_FILES=(
+  zsh/.zprofile
+  zsh/.zshrc
+  bash/bashrc
+  vim/vimrc
+  nvim/init.lua
+  readline/inputrc
+  tmux/tmux.conf
+  variety/variety.conf
+  ghostty/config.ghostty
+)
+
 config_dotfiles_usage() {
   cat <<'EOF'
 Usage: ./deploy.sh [--yes] [--dry-run]
@@ -106,18 +126,12 @@ config_dotfiles_retire_legacy() {
 echo "Repository: $CONFIG_DOTFILES_REPO_DIR"
 echo "XDG config: $CONFIG_DOTFILES_XDG_CONFIG_HOME"
 
-config_dotfiles_deploy_link "home/.zshenv"                "$HOME/.zshenv"
-config_dotfiles_deploy_link "home/.bash_profile"          "$HOME/.bash_profile"
-config_dotfiles_deploy_link "home/.bashrc"                "$HOME/.bashrc"
-config_dotfiles_deploy_link "home/.vimrc"                 "$HOME/.vimrc"
-config_dotfiles_deploy_link "config/zsh/.zprofile"        "$CONFIG_DOTFILES_XDG_CONFIG_HOME/zsh/.zprofile"
-config_dotfiles_deploy_link "config/zsh/.zshrc"           "$CONFIG_DOTFILES_XDG_CONFIG_HOME/zsh/.zshrc"
-config_dotfiles_deploy_link "config/bash/bashrc"          "$CONFIG_DOTFILES_XDG_CONFIG_HOME/bash/bashrc"
-config_dotfiles_deploy_link "config/vim/vimrc"            "$CONFIG_DOTFILES_XDG_CONFIG_HOME/vim/vimrc"
-config_dotfiles_deploy_link "config/nvim/init.lua"        "$CONFIG_DOTFILES_XDG_CONFIG_HOME/nvim/init.lua"
-config_dotfiles_deploy_link "config/readline/inputrc"     "$CONFIG_DOTFILES_XDG_CONFIG_HOME/readline/inputrc"
-config_dotfiles_deploy_link "config/tmux/tmux.conf"       "$CONFIG_DOTFILES_XDG_CONFIG_HOME/tmux/tmux.conf"
-config_dotfiles_deploy_link "config/variety/variety.conf" "$CONFIG_DOTFILES_XDG_CONFIG_HOME/variety/variety.conf"
+for config_dotfiles_file in "${CONFIG_DOTFILES_HOME_FILES[@]}"; do
+  config_dotfiles_deploy_link "home/$config_dotfiles_file" "$HOME/$config_dotfiles_file"
+done
+for config_dotfiles_file in "${CONFIG_DOTFILES_CONFIG_FILES[@]}"; do
+  config_dotfiles_deploy_link "config/$config_dotfiles_file" "$CONFIG_DOTFILES_XDG_CONFIG_HOME/$config_dotfiles_file"
+done
 
 config_dotfiles_retire_legacy "$HOME/.zprofile"  "$CONFIG_DOTFILES_XDG_CONFIG_HOME/zsh/.zprofile"    "config/zsh/.zprofile"
 config_dotfiles_retire_legacy "$HOME/.zshrc"     "$CONFIG_DOTFILES_XDG_CONFIG_HOME/zsh/.zshrc"       "config/zsh/.zshrc"

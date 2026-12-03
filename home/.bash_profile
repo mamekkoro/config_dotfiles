@@ -31,4 +31,3 @@ config_dotfiles_path_prepend "$HOME/bin"
 export PATH
 unset -f config_dotfiles_path_prepend
 export LANG=ja_JP.UTF-8
-. "$HOME/.cargo/env"
